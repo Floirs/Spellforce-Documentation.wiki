@@ -1,10 +1,10 @@
 <details>
   <summary><a href="https://github.com/Floirs/Spellforce-Documentation/wiki/Global-Events">Global Events</a></summary>
 
-  - [BeginScript](https://github.com/Floirs/Spellforce-Documentation/wiki/Global-Events#beginscript)
   - OnEvent
   - OnOneTimeEvent
   - OnToggleEvent
+  - [BeginScript](https://github.com/Floirs/Spellforce-Documentation/wiki/Global-Events#beginscript)
 </details>
 
 <details>
