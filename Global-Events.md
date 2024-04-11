@@ -1,9 +1,56 @@
 - [OnEvent](#onevent)
 - [OnOneTimeEvent](#ononetimeevent)
 - [BeginScript](#beginscript)
+- [KillScript](#killscript)
 
 ### OnEvent
-Disclaimer: This event seems to exhibit an issue where, if the condition is met even once, it will continuously trigger the Actions without end. This could effectively block any Events listed after this one from being triggered. Further testing is required for a conclusive answer.
+```
+OnEvent
+{
+    NotInDialog = FALSE,
+    Conditions = { ... },
+    Actions = { ... },
+}
+```
+Checks at regular intervals whether the specified Conditions are true. If yes - or if no Conditions are specified - then the Actions are executed.
+- **WARNING**: OnEvent is very powerful, but you also have to be careful here as this can be at the expense of performance. 
+In addition, events that have no Conditions are problematic as this will prevent the NPC from being able to be controlled by the AI. 
+That is, possibly the NPC will constantly run to its Goto Point, turn around one field later to attack the player, and after one field run back to the Goto Point etc. 
+Conditions that are very complex to query are queried by default only every minute. 
+This can be regulated with the UpdateInterval parameter of the Conditions.
+- **IMPORTANT**: OnEvent triggers state changes in an NPC. If you use an OnEvent without Conditions, it will always be true and thus none of the other events standing under this event will ever be executed!!!
+- **Disclaimer**: This event seems to exhibit an issue where, if the condition is met even once, it will continuously trigger the Actions without stopping. This could effectively block any Events listed after this one from being triggered. Further testing is required for a conclusive answer.
+
+### OnOneTimeEvent
+```
+OnOneTimeEvent
+{
+    NotInDialog = FALSE, 
+    UpdateInterval = 60,
+    Conditions = { ... },
+    Actions = { ... }
+}
+```
+Similar to OnEvent, but it is executed globally only once. This represents an absolutely unique event in the game and for all players. 
+This event should be used for everything that should be triggered only once, such as changing the value of a variable. 
 
 ### BeginScript
-Disclaimer: This event appears to be designed for use with NPC Scripts. Implementing it in a platform script (such as n0.lua) could potentially cause all your scripts to malfunction. Further testing is required for a conclusive answer.
+```
+BeginScript
+{
+    Conditions = { ... },
+    Actions = { ... },
+}
+
+```
+Waits with the execution of the script until the Conditions have been met. If an NPC uses this, they should NEVER be able to die until then! Mainly intended for platform scripts.
+
+### KillScript
+```
+KillScript
+{
+    Conditions = {},
+    Actions = {},
+}
+```
+Terminates the execution of a script. Should not be used for NPCs that can die! Mainly intended for platform scripts!
