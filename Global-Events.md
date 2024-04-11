@@ -18,7 +18,7 @@ Checks at regular intervals whether the specified Conditions are true. If yes - 
 In addition, events that have no Conditions are problematic as this will prevent the NPC from being able to be controlled by the AI. 
 That is, possibly the NPC will constantly run to its Goto Point, turn around one field later to attack the player, and after one field run back to the Goto Point etc. 
 Conditions that are very complex to query are queried by default only every minute. 
-This can be regulated with the `UpdateInterval` parameter of the Conditions.
+This can be regulated with the `UpdateInterval` field of the Conditions.
 - **IMPORTANT**: `OnEvent` triggers state changes in an NPC. If you use an `OnEvent` without Conditions, it will always be true and thus none of the other events standing under this event will ever be executed!!!
 - **Disclaimer**: This event seems to exhibit an issue where, if the condition is met even once, it will continuously trigger the Actions without stopping. This could effectively block any Events listed after this one from being triggered. Further testing is required for a conclusive answer.
 
@@ -88,11 +88,11 @@ OnWakeUpEvent
 }
 ```
 This event puts an NPC into a sleep state when the `SleepConditions` are met and wakes it up when the `WakeUpConditions` are met.
-- The `SleepOnlyOnce` parameter determines whether the NPC will only go to sleep once. If this is set to `TRUE`, the NPC will not go to sleep again after the `WakeUpConditions` are met.
-- The `SleepConditions` parameter is a table of conditions that, when met, will cause the NPC to go to sleep.
-- The `SleepActions` parameter is a table of actions that the NPC should perform while it is sleeping.
-- The `WakeUpConditions` parameter is a table of conditions that, when met, will cause the NPC to wake up.
-- The `WakeUpActions` parameter is a table of actions that the NPC should perform once it wakes up.
+- The `SleepOnlyOnce` field determines whether the NPC will only go to sleep once. If this is set to `TRUE`, the NPC will not go to sleep again after the `WakeUpConditions` are met.
+- The `SleepConditions` field is a table of conditions that, when met, will cause the NPC to go to sleep.
+- The `SleepActions` field is a table of actions that the NPC should perform while it is sleeping.
+- The `WakeUpConditions` field is a table of conditions that, when met, will cause the NPC to wake up.
+- The `WakeUpActions` field is a table of actions that the NPC should perform once it wakes up.
 
 "Sleep" implies that the NPC will not trigger global events, thus not impacting performance while in this state. It will not check for events or engage in dialogues, only monitoring for `WakeUpConditions`.
 
@@ -109,10 +109,10 @@ Used only in NPC Scripts.
 }
 ```
 This event allows an NPC to follow a target indefinitely under certain conditions.
-- The `Target` parameter specifies the NpcId of the target that the NPC should follow.
-- The `NpcId` parameter is the ID of the NPC that will be following the target. This is typically the NPC itself.
-- The `Conditions` parameter is a table of conditions that, when met, will cause the NPC to start following the target.
-- The `Actions` parameter is a table of actions that the NPC should perform while it is following the target.
+- The `Target` field specifies the NpcId of the target that the NPC should follow.
+- The `NpcId` field is the ID of the NPC that will be following the target. This is typically the NPC itself.
+- The `Conditions` field is a table of conditions that, when met, will cause the NPC to start following the target.
+- The `Actions` field is a table of actions that the NPC should perform while it is following the target.
 
 **Notes:**
 - The event automatically checks if the target is alive, the NPC has no aggro and is idle.
@@ -133,13 +133,13 @@ Used only in NPC Scripts.
 }
 ```
 This event allows an NPC to follow a target under certain conditions and stop following under other conditions.
-- The `Target` parameter specifies the NpcId of the target that the NPC should follow.
-- The `NpcId` parameter is the ID of the NPC that will be following the target. This is typically the NPC itself.
-- The `FollowOnlyOnce` parameter determines whether the NPC will only follow the target once. If this is set to `TRUE`, the NPC will not follow the target again after the `StopFollowConditions` are met.
-- The `FollowConditions` parameter is a table of conditions that determine when the NPC should start following the target.
-- The `FollowActions` parameter is a table of actions that the NPC should perform while it is following the target.
-- The `StopFollowConditions` parameter is a table of conditions that determine when the NPC should stop following the target.
-- The `StopFollowActions` parameter is a table of actions that the NPC should perform after it stops following the target.
+- The `Target` field specifies the NpcId of the target that the NPC should follow.
+- The `NpcId` field is the ID of the NPC that will be following the target. This is typically the NPC itself.
+- The `FollowOnlyOnce` field determines whether the NPC will only follow the target once. If this is set to `TRUE`, the NPC will not follow the target again after the `StopFollowConditions` are met.
+- The `FollowConditions` field is a table of conditions that determine when the NPC should start following the target.
+- The `FollowActions` field is a table of actions that the NPC should perform while it is following the target.
+- The `StopFollowConditions` field is a table of conditions that determine when the NPC should stop following the target.
+- The `StopFollowActions` field is a table of actions that the NPC should perform after it stops following the target.
 
 **Notes:**
 - The event automatically checks if the target is alive, the NPC has no aggro and is idle.
