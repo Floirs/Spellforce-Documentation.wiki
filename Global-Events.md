@@ -3,6 +3,12 @@
 - [OnToggleEvent](#ontoggleevent)
 - [BeginScript](#beginscript)
 - [KillScript](#killscript)
+- [OnWakeUpEvent](#onwakeupevent)
+- [OnFollowMe](#onfollowme)
+- [OnFollowForever](#onfollowforever)
+- [OnFollowToggle](#onfollowtoggle)
+- [OnAttackPattern](#onattackpattern)
+
 
 ### OnEvent
 ```
@@ -218,13 +224,13 @@ OnAttackPattern
     RestartAfterCommonGoal = FALSE,
 }
 ```
-This function defines an attack pattern for AI. The `PatternAlpha`, `PatternDelta`, and `PatternOmega` are different attack patterns that can be chosen. Each pattern has a `Retries` parameter which defines how often to take this attack path consecutively, a `GuardTime` parameter which defines the seconds to wait at each point, and a set of points with their X and Y coordinates, direction, and walk mode. The `CommonGoal` is the common target point for all patterns.
+This function defines an attack pattern for AI. The `PatternAlpha`, `PatternDelta`, and `PatternOmega` are different attack patterns that can be chosen. Each pattern has a `Retries` field which defines how often to take this attack path consecutively, a `GuardTime` parameter which defines the seconds to wait at each point, and a set of points with their X and Y coordinates, direction, and walk mode. The `CommonGoal` is the common target point for all patterns.
 - The `PatternAlpha`, `PatternDelta`, and `PatternOmega` fields are a table of different attack patterns that can be chosen. Each pattern is a table of waypoints, each waypoint is a table with X, Y, Direction, and WalkMode fields.
     - The `Retries` field defines how often to take this attack path consecutively.
     - The `GuardTime` field defines the seconds to wait at each waypoint.
     - The `[<number>]` field is a table that defines waypoints to be followed containing the following fields:
-        - The `X` and `Y` fields defines the X/Y coordinates.
+        - The `X` and `Y` fields defines the X/Y coordinates of the waypoint.
         - The `Direction` field determines the direction the entity should face when at the waypoint. If Direction is not specified, the entity will face a random direction at the waypoint. Available Directions are East, SouthEast, South, SouthWest, West, NorthWest, North and NorthEast.
-- The `CommonGoal` field is a table representing the common target point for all patterns. It has X, Y, and GuardTime fields.
+- The `CommonGoal` field is a table representing the common target point for all patterns. It has X, Y, and GuardTime fields that works in the same way as the explanation above.
 - The `Name` field is a string that represents the name of the attack pattern.
 - The `RestartAfterCommonGoal` field is a boolean that determines whether the attack pattern should restart after reaching the common goal. If this is set to `FALSE`, the attack pattern will not restart. By default, it is set to FALSE.
