@@ -31,7 +31,7 @@
 </details>
 
 <details>
-  <summary>Map Scripts</summary>
+  <summary><a href="https://github.com/Floirs/Spellforce-Documentation/wiki/Map-Scripts">Map Scripts</a></summary>
 
   - Placeholder
   - Placeholder
