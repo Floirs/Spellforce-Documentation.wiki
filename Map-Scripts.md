@@ -3,6 +3,9 @@ In the context of Spellforce scripting, Map Scripts are scripts that control var
 
 Map Scripts have access to these tables for spawning and respawning entities. These tables are particularly useful for controlling the behavior of entities in the game, such as their spawn locations, respawn rates, and conditions for spawning.
 ## Spawn/Respawn Tables
+There are a few key differences between `RtsSpawn`and `RtsSpawnNT`. While `RtsSpawnNT` gives more control overall, it also removes some aspects achievable with `RtsSpawn`. Some of these differences are:
+- `RtsSpawn` support multiple `Groups`, each with their own spawnpoint/homepoint, meaning a single `RtsSpawn` **Clan** can be present in multiple regions of the map with their own individual conditions for respawn. Meanwhile `RtsSpawnNT` only has access to one spawnpoint/homepoint as well as a single `Conditions` table for its entire **Clan**.
+- `RtsSpawn` has no field for changing the spawnrate of troops; instead you have a constant ~10s spawnrate between each unit. Without `SpawnLimit = 0`, the `Group` will stop spawning units once it reaches its `SpawnLimit`. This can be circumvented by using `ResetNpcCounter` action. Which will allow the `Group` to respawn up to `SpawnLimit` number of units again even if the current number of living units exceed that limit. This however cannot bypass the **Clan** `MaxClanSize` value.
 
 ### RtsSpawnNT
 ```
