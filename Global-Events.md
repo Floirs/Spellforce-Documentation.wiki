@@ -209,9 +209,10 @@ OnAttackPattern
     },
     PatternDelta = 
     {
-        Retries = 3,
-        GuardTime = 5,
+        Retries = ,
+        GuardTime = ,
         [1] = {X= , Y= , Direction= , WalkMode= },
+        [2] = {X= , Y= , Direction= , WalkMode= },
     },
     PatternOmega = 
     {
@@ -231,7 +232,8 @@ This function defines an attack pattern for AI. The `PatternAlpha`, `PatternDelt
     - The `GuardTime` field defines the seconds to wait at each waypoint.
     - The `[<number>]` field is a table that defines waypoints to be followed containing the following fields:
         - The `X` and `Y` fields defines the X/Y coordinates of the waypoint.
-        - The `Direction` field determines the direction the entity should face when at the waypoint. If Direction is not specified, the entity will face a random direction at the waypoint. Available Directions are East, SouthEast, South, SouthWest, West, NorthWest, North and NorthEast.
+        - The `Direction` field determines the direction the entity should face when at the waypoint. If `Direction` is not specified, the entity will face a random direction at the waypoint. Available directions are `East`, `SouthEast`, `South`, `SouthWest`, `West`, `NorthWest`, `North` and `NorthEast`.
+        - The `WalkMode` field defines if units should follow this waypoint by walking or running which is determined by `Walk` or `Run`.
 - The `CommonGoal` field is a table representing the common target point for all patterns. It has X, Y, and GuardTime fields that works in the same way as the explanation above.
 - The `Name` field is a string that represents the name of the attack pattern.
-- The `RestartAfterCommonGoal` field is a boolean that determines whether the attack pattern should restart after reaching the common goal. If this is set to `FALSE`, the attack pattern will not restart. By default, it is set to FALSE.
+- The `RestartAfterCommonGoal` field is a boolean that determines whether the attack pattern should restart after reaching the common goal. If this is set to `FALSE`, the attack pattern will not restart. By default, it is set to `FALSE`.
