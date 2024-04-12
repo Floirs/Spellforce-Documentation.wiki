@@ -9,11 +9,15 @@
 OnEvent
 {
     NotInDialog = FALSE,
-    Conditions = { ... },
-    Actions = { ... },
+    Conditions = {},
+    Actions = {},
 }
 ```
 Checks at regular intervals whether the specified Conditions are true. If yes - or if no Conditions are specified - then the Actions are executed.
+- The `NotInDialog` field determines whether the NPC is not in a dialog. If this is set to `FALSE`, this event will trigger even if the NPC is in a dialog. This field likely requires the event to be present in a NPC Script to be of use. (untested)
+- The `Conditions` field is a table of conditions that, when met, will trigger the event.
+- The `Actions` field is a table of actions that is executed when the event is triggered.
+
 - **WARNING**: `OnEvent` is very powerful, but you also have to be careful here as this can be at the expense of performance. 
 In addition, events that have no Conditions are problematic as this will prevent the NPC from being able to be controlled by the AI. 
 That is, possibly the NPC will constantly run to its Goto Point, turn around one field later to attack the player, and after one field run back to the Goto Point etc. 
@@ -30,12 +34,16 @@ OnOneTimeEvent
 {
     NotInDialog = FALSE, 
     UpdateInterval = 60,
-    Conditions = { ... },
-    Actions = { ... }
+    Conditions = {},
+    Actions = {}
 }
 ```
 Similar to `OnEvent`, but it is executed globally only once. This represents an absolutely unique event in the game and for all players. 
 This event should be used for everything that should be triggered only once, such as changing the value of a variable. 
+- The `NotInDialog` field determines whether the player is not in a dialog. If this is set to `FALSE`, this event will trigger even if the NPC is in a dialog. This field likely requires the event to be present in a NPC Script to be of use. (untested)
+- The `UpdateInterval` field determines the interval at which the conditions are checked. By default, it is set to 60 GDs, where 10 GDs equals 1 second.
+- The `Conditions` field is a table of conditions that, when met, will trigger the event.
+- The `Actions` field is a table of actions that is executed when the event is triggered.
 
 ### OnToggleEvent
 ```
@@ -45,13 +53,22 @@ OnToggleEvent
     ResetOnPlatformLoad = FALSE,
     ResetOnDeath = FALSE,
     UpdateInterval = 60,
-    OnConditions = { ... },
-    OnActions = { ... },
-    OffConditions = { ... },
-    OffActions = { ... },
+    OnConditions = {},
+    OnActions = {},
+    OffConditions = {},
+    OffActions = {},
 }
 ```
 `OnToggleEvent` functions as follows: Initially, the toggle is in the "Off" position. It switches to "On" upon meeting the `OnConditions`, triggering the `OnActions` to execute once. In the absence of specified `OffConditions`, it assesses whether all `OnConditions` are not met before executing the `OffActions` once. Conversely, if `OffConditions` are defined, they are evaluated directly to execute the `OffActions` once. The toggle can be switched between "On" and "Off" states indefinitely, with actions executed only once during each state transition.
+
+- The `NotInDialog` field determines whether the NPC is not in a dialog. If this is set to `FALSE`, this event will trigger even if the NPC is in a dialog. This field likely requires the event to be present in a NPC Script to be of use. (untested)
+- The `ResetOnPlatformLoad` field determines whether the event should be reset when the platform is loaded. If this is set to `TRUE`, the event will be reset.
+- The `ResetOnDeath` field determines whether the event should be reset when the NPC dies. If this is set to `TRUE`, the event will be reset.
+- The `UpdateInterval` field determines the interval at which the conditions are checked. By default, it is set to 60 GDs where 10 GDs equals 1 second.
+- The `OnConditions` field is a table of conditions that, when met, will trigger the event and execute the `OnActions`.
+- The `OnActions` field is a table of actions that the event performs when `OnConditions` is triggered.
+- The `OffConditions` field is a table of conditions that, when met, will execute the `OffActions`.
+- The `OffActions` field is a table of actions that the event perform when the `OffConditions` is triggered.
 
 **Note**: `OnToggleEvent` can be used in place of `OnEvent` for Events that are aimed to trigger several times. This is achieved by setting identical conditions/actions for both the off and on states.
 
@@ -59,12 +76,13 @@ OnToggleEvent
 ```
 BeginScript
 {
-    Conditions = { ... },
-    Actions = { ... },
+    Conditions = {},
+    Actions = {},
 }
-
 ```
 Waits with the execution of the script until the Conditions have been met. If an NPC uses this, they should NEVER be able to die until then! Mainly intended for platform scripts.
+- The `Conditions` field is a table of conditions that, when met, will trigger the event.
+- The `Actions` field is a table of actions that is executed when the event is triggered.
 
 ### KillScript
 ```
@@ -75,6 +93,9 @@ KillScript
 }
 ```
 Terminates the execution of a script. Should not be used for NPCs that can die! Mainly intended for platform scripts!
+- The `Conditions` field is a table of conditions that, when met, will trigger the event.
+- The `Actions` field is a table of actions that is executed when the event is triggered.
+
 
 ### OnWakeUpEvent
 ```
@@ -97,6 +118,29 @@ This event puts an NPC into a sleep state when the `SleepConditions` are met and
 "Sleep" implies that the NPC will not trigger global events, thus not impacting performance while in this state. It will not check for events or engage in dialogues, only monitoring for `WakeUpConditions`.
 
 **IMPORTANT**: If `SleepOnlyOnce` is set to TRUE and the NPC dies and respawns, it will not return to sleep mode post-respawn. Conversely, if `SleepOnlyOnce` is FALSE, ensure that `SleepConditions` are invalidated once `WakeUpConditions` become true to avoid an infinite loop.
+
+### OnFollowMe
+Used only in NPC Scripts.
+```
+OnFollowMe
+{
+    X = ,
+    Y = ,
+    Direction = random,
+    LeadRange = 20,
+    Conditions = {},
+    Actions = {},
+    HomeActions = {},
+}
+```
+This function implements a "Marcus-Style" follow. The entity requests the player to follow. The entity runs ahead. If the entity is outside the `LeadRange`, it stops and calls "Over here". If the player then does not come trotting along, the entity goes into follow mode and "searches" for the player.
+- The `X` and `Y` fields determine the coordinates of the location.
+- The `Direction` field determines the direction in which the entity should move. By default, it is set to a random direction.
+- The `LeadRange` field determines the range within which the entity will lead the player. By default, it is set to 20.
+- The `Conditions` field is a table of conditions that, when met, will trigger the event.
+- The `Actions` field is a table of actions that is executed when the event is triggered.
+- The `HomeActions` field is a table of actions that the entity should perform when it returns to its home location.
+
 
 ### OnFollowForever
 Used only in NPC Scripts.
@@ -144,3 +188,43 @@ This event allows an NPC to follow a target under certain conditions and stop fo
 **Notes:**
 - The event automatically checks if the target is alive, the NPC has no aggro and is idle.
 - The persistence of the follow mode remains as long as the `FollowConditions` are true. If no StopFollow was executed, but the `FollowConditions` are no longer true, then the NPC will not resume his follow after platform change! (Exception: NP platforms)
+
+### OnAttackPattern
+```
+OnAttackPattern
+{
+    PatternAlpha = 
+    {
+        Retries = ,
+        GuardTime = ,
+        [1] = {X= , Y= , Direction= , WalkMode= },
+        [2] = {X= , Y= , Direction= , WalkMode= },
+    },
+    PatternDelta = 
+    {
+        Retries = 3,
+        GuardTime = 5,
+        [1] = {X= , Y= , Direction= , WalkMode= },
+    },
+    PatternOmega = 
+    {
+        Retries = ,
+        GuardTime = ,
+        [1] = {X= , Y= , Direction= , WalkMode= },
+        [2] = {X= , Y= , Direction= , WalkMode= },
+    },
+    CommonGoal = {X= , Y= , GuardTime= },
+    Name = ,
+    RestartAfterCommonGoal = FALSE,
+}
+```
+This function defines an attack pattern for AI. The `PatternAlpha`, `PatternDelta`, and `PatternOmega` are different attack patterns that can be chosen. Each pattern has a `Retries` parameter which defines how often to take this attack path consecutively, a `GuardTime` parameter which defines the seconds to wait at each point, and a set of points with their X and Y coordinates, direction, and walk mode. The `CommonGoal` is the common target point for all patterns.
+- The `PatternAlpha`, `PatternDelta`, and `PatternOmega` fields are a table of different attack patterns that can be chosen. Each pattern is a table of waypoints, each waypoint is a table with X, Y, Direction, and WalkMode fields.
+    - The `Retries` field defines how often to take this attack path consecutively.
+    - The `GuardTime` field defines the seconds to wait at each waypoint.
+    - The `[<number>]` field is a table that defines waypoints to be followed containing the following fields:
+        - The `X` and `Y` fields defines the X/Y coordinates.
+        - The `Direction` field determines the direction the entity should face when at the waypoint. If Direction is not specified, the entity will face a random direction at the waypoint. Available Directions are East, SouthEast, South, SouthWest, West, NorthWest, North and NorthEast.
+- The `CommonGoal` field is a table representing the common target point for all patterns. It has X, Y, and GuardTime fields.
+- The `Name` field is a string that represents the name of the attack pattern.
+- The `RestartAfterCommonGoal` field is a boolean that determines whether the attack pattern should restart after reaching the common goal. If this is set to `FALSE`, the attack pattern will not restart. By default, it is set to FALSE.
