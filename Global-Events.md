@@ -1,3 +1,4 @@
+## Table of Contents
 - [OnEvent](#onevent)
 - [OnOneTimeEvent](#ononetimeevent)
 - [OnToggleEvent](#ontoggleevent)
