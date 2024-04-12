@@ -8,25 +8,25 @@ Map Scripts have access to these tables for spawning and respawning entities. Th
 ```
 RtsSpawnNT
 {
-	Clan = 0, -- Clan Identifier.
-	MaxClanSize = 0, -- Maximum number of living clan members at one time.
-	X = 0,
-	Y = 0,
-	Range = 0,  -- Spawn radius of units.
-	Chief = NpcId or {NpcId1, NpcId2, ...}, -- NpcId of the Group Chief (the Group Boss Unit). If any of them die, the Group stops spawning. Defaults to 0.
-	AvatarMinLevel = 0,  -- Min avatar level for spawn. Defaults to 0.
-	AvatarMaxLevel = 0,  -- Max avatar level for spawn. Defaults to 0.
-	Timer = "", -- Name of the global timer that is set at a certain event and triggers the spawning of this clan.
-	Init = {}, -- The units that should be spawned when the map is loaded.
-	SpawnData =
-        {
-        -- [From X Minutes] = {Minutes/Seconds = , Units = {UnitId1, UnitId2, ...}}, 
-            [0]             = {Minutes = 3, Units = {777, 799}}, -- At 0 minutes after timer, spawns a random units in Units every 3 minutes.
-        },
-	NpcBuildingsExist = {X = 0, Y = 0, Range = 0}, -- If specified; respawn only works if this condition is true. Defaults to a empty table if not specified.
-	CampDestroyedActions = {}, -- Execute actions when the camp is destroyed (All nearby buildings are destroyed).
-	Effect = "Materialize", -- Effect used when units belonging to this clan spawns. Defaults to "Materialize".
-	Length = 2000,  -- Untested
+    Clan = 0, -- Clan Identifier.
+    MaxClanSize = 0, -- Maximum number of living clan members at one time.
+    X = 0,
+    Y = 0,
+    Range = 0,  -- Spawn radius of units.
+    Chief = NpcId or {NpcId1, NpcId2, ...}, -- NpcId of the Group Chief (the Group Boss Unit). If any of them die, the Group stops spawning. Defaults to 0.
+    AvatarMinLevel = 0,  -- Min avatar level for spawn. Defaults to 0.
+    AvatarMaxLevel = 0,  -- Max avatar level for spawn. Defaults to 0.
+    Timer = "", -- Name of the global timer that is set at a certain event and triggers the spawning of this clan.
+    Init = {}, -- The units that should be spawned when the map is loaded.
+    SpawnData =
+    {
+    -- [From X Minutes] = {Minutes/Seconds = , Units = {UnitId1, UnitId2, ...}}, 
+        [0]             = {Minutes = 3, Units = {777, 799}}, -- At 0 minutes after timer, spawns a random units in Units every 3 minutes.
+    },
+    NpcBuildingsExist = {X = 0, Y = 0, Range = 0}, -- If specified; respawn only works if this condition is true. Defaults to a empty table if not specified.
+    CampDestroyedActions = {}, -- Execute actions when the camp is destroyed (All nearby buildings are destroyed).
+    Effect = "Materialize", -- Effect used when units belonging to this clan spawns. Defaults to "Materialize".
+    Length = 2000,  -- Untested
 }
 ```
 
