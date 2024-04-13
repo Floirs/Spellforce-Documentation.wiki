@@ -15,20 +15,22 @@
 ```
 OnEvent
 {
+    RemoveTransition = FALSE,
     NotInDialog = FALSE,
     Conditions = {},
     Actions = {},
 }
 ```
 Checks at regular intervals whether the specified Conditions are true. If yes - or if no Conditions are specified - then the Actions are executed.
+- The `RemoveTransition` field when `TRUE` causes `OnEvent` to behave like `OnOneTimeEvent`, which means it will be triggered only once and not repeat.
 - The `NotInDialog` field determines whether the NPC is not in a dialog. If this is set to `FALSE`, this event will trigger even if the NPC is in a dialog. This field likely requires the event to be present in a NPC Script to be of use. (untested)
 - The `Conditions` field is a table of conditions that, when met, will trigger the event.
 - The `Actions` field is a table of actions that is executed when the event is triggered.
 
 - **WARNING**: `OnEvent` is very powerful, but you also have to be careful here as this can be at the expense of performance. 
-In addition, events that have no Conditions are problematic as this will prevent the NPC from being able to be controlled by the AI. 
+In addition, events that have no `Conditions` are problematic as this will prevent the NPC from being able to be controlled by the AI. 
 That is, possibly the NPC will constantly run to its Goto Point, turn around one field later to attack the player, and after one field run back to the Goto Point etc. 
-Conditions that are very complex to query are queried by default only every minute. 
+`Conditions` that are very complex to query are queried by default only every minute. 
 This can be regulated with the `UpdateInterval` field of the Conditions.
 - **IMPORTANT**: `OnEvent` triggers state changes in an NPC. If you use an `OnEvent` without Conditions, it will always be true and thus none of the other events standing under this event will ever be executed!!!
 - **Disclaimer**: This event seems to exhibit an issue where, if the condition is met even once, it will continuously trigger the Actions without stopping. This could effectively block any Events listed after this one from being triggered. Further testing is required for a conclusive answer.
@@ -150,7 +152,6 @@ This function implements a "Marcus-Style" follow. The entity requests the player
 
 
 ### OnFollowForever
-Used only in NPC Scripts.
 ```
 {
     Target = ,
