@@ -15,7 +15,7 @@
 </details>
 
 <details>
-  <summary>Conditionals</summary>
+  <summary><a href="https://github.com/Floirs/Spellforce-Documentation/wiki/Conditions">Conditions</a></summary>
 
   - Placeholder
   - Placeholder
