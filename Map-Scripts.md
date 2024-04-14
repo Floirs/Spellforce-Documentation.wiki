@@ -1,4 +1,3 @@
-# Map Scripts
 In the context of Spellforce scripting, Map Scripts are scripts that control various aspects of the game map. They can manipulate entities, control spawn points, and manage other map-related features. Two key tables available for entity management are `RtsSpawn` and `RtsSpawnNT`.
 
 Map Scripts have access to these tables for spawning and respawning entities. These tables are particularly useful for controlling the behavior of entities in the game, such as their spawn locations, respawn rates, and conditions for spawning.
@@ -63,10 +62,10 @@ RtsSpawn
     Groups = {GroupToSpawn_1},
     Conditions = {},    -- Condition for enabling this RtsSpawn.
     Effect = 0,         -- Effect to use when spawning a unit. Use "Materialize" if you want the same effect as RtsSpawnNT. Defaults to 0.
-    Length = 0,         -- Untested. Defaults to 0.
+    Length = 0,         -- Length of the Effect in milliseconds.
 }
 ```
-`RtsSpawn` table is used to spawn groups of entities, typically led by one or more Chiefs. Each group can normally only spawn up to `SpawnLimit` units. If one or more `Chief` is assigned, then the condition `FigureAlive` will automatically be added to the Group, and shall any of the Chiefs die then the spawn will stop prematurely. The spawnrate of units spawned by RtsSpawn seems to be around 11~12 seconds per unit, which is not something you can change.
+`RtsSpawn` table is used to spawn groups of entities, typically led by one or more Chiefs. Each group can normally only spawn up to `SpawnLimit` units. If one or more `Chief` is assigned, then the condition `FigureAlive` will automatically be added to the Group, and shall any of the Chiefs die then the spawn will stop prematurely. The spawnrate of units spawned by RtsSpawn seems to be around 10 seconds per unit, which is not something you can change.
 
 The `RtsSpawn` table has the following fields:
 * The `Clan` field defines the Clan identifier.
@@ -75,7 +74,7 @@ The `RtsSpawn` table has the following fields:
 * The `Groups` field is a Table containing different `Group` tables.
 * The `Conditions` field is a table of `Conditions` for enabling this **Clan** and subsequently the spawn of all `Groups` within.
 * The `Effect` field defines the effect used when spawning units belonging to this Clan.
-* The `Length` field. Untested.
+* The `Length` field defines the length of the `Effect` in milliseconds.
 
 Each `Group` table in the `Groups` table has the following fields:
 * The `X` and `Y` fields define the X/Y-coordinate of the group spawn location.
@@ -88,4 +87,4 @@ Each `Group` table in the `Groups` table has the following fields:
 * The `BeginConditions` field is table. Untested. Defaults to a empty table if not specified.
 * The `Conditions` field is a table of `Conditions` for this group to spawn. If this fails, only this Group will stop spawning. Defaults to a empty table if not specified.
 * The `ShuffleUnits` field is a boolean that If TRUE Discards the order set in `Units = {}` table and set spawn order to random. Defaults to `FALSE` if not specified.
-* The `Units` field is a table of UnitId(s) to spawn in the order specified until it reaches the end, then it starts again from the beginning, except if SpawnLimit is equal to -1, in that case once it reaches the end the `Group` stop spawning units.
+* The `Units` field is a table of `UnitId`(s) to spawn in the order specified until it reaches the end, then it starts again from the beginning. For example: `Units = {555, 556, 666}` will mean 555 will be spawned first, then 556 and finally 666, except if SpawnLimit is equal to -1. In that case, the `Group` ceases to spawn units once the end is reached.
