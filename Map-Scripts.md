@@ -86,5 +86,5 @@ Each `Group` table in the `Groups` table has the following fields:
 * The `Chief` field is a value/table of NpcId(s) of Group Chief (the Group Boss Unit). The value can be either a NpcId or a table of NpcIds. If a Chief dies, the Group stops spawning. Defaults to 0 if not specified.
 * The `BeginConditions` field is table. Untested. Defaults to a empty table if not specified.
 * The `Conditions` field is a table of `Conditions` for this group to spawn. If this fails, only this Group will stop spawning. Defaults to a empty table if not specified.
-* The `ShuffleUnits` field is a boolean that If TRUE Discards the order set in `Units = {}` table and set spawn order to random. Defaults to `FALSE` if not specified.
+* The `ShuffleUnits` field when set to `TRUE` discards the order set in `Units = {}` table and set spawn order to random (Check `Units` below for explanation on spawn order). Defaults to `FALSE` if not specified.
 * The `Units` field is a table of `UnitId`(s) to spawn in the order specified until it reaches the end, then it starts again from the beginning. For example: `Units = {555, 556, 666}` will mean 555 will be spawned first, then 556 and finally 666, except if SpawnLimit is equal to -1. In that case, the `Group` ceases to spawn units once the end is reached.
