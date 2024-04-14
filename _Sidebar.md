@@ -23,11 +23,9 @@
 </details>
 
 <details>
-  <summary>Actions</summary>
+  <summary><a href="https://github.com/Floirs/Spellforce-Documentation/wiki/Actions">Actions</a></summary>
 
-  - Placeholder
-  - Placeholder
-  - Placeholder
+* [Spawn](https://github.com/Floirs/Spellforce-Documentation/wiki/Actions#spawn)
 </details>
 
 <details>
