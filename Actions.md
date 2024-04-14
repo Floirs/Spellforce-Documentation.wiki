@@ -25,5 +25,5 @@ Spawns a figure with the specified NpcId (Attention: duplicate NpcIds will cause
 - The `Clan` field defines the `Clan` the spawned unit will belong to. The unit will be subject to all `Clan` behaviors upon spawning such as scouting, attacking or going back to the `Clan` Homepoint.
 - The `NotPersistant` field defines whether the figure remains after leaving the platform (FALSE, default) or is then deleted again (TRUE).
 - The `Effect` field defines what effect to use when spawning a unit.
-- The `Length` field defines the length at which the effect will last in milliseconds, where 2000 equals 2 seconds.
+- The `Length` field defines the duration of the effect on the spawned target, measured in milliseconds.
 - The `XRand` and `YRand` fields defines the random radius by which the `X` and `Y`coordinate may change. If `XRand` has the value 20, for example, the `X`position is randomly changed by -10 to +9. The value of `X/YRand` must be positive and 2 or higher to take effect.
