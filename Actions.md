@@ -44,3 +44,4 @@ The specified Npc triggers an outcry that is displayed as text in the middle of 
 - The `String` field is the default text to display if the `Tag` text data does not contain any text.
 - The `Tag` field determines both text and sound to display. Text is determined inside **(2016, Text Data)** category of the Spellforce Editor, inside each entry there's a field called **Text Handle** that determines the `Tag` name. Sound is determined by a file of the same name as the **Text Handle**, but ends with a .bar. For example: With a **Text Handle** of "TextHandleExample" you'd need a sound file by the name of "TextHandleExample.bar", if the sound name and Text Handle name matches then the sound will be played on any Action where this `Tag` is used.
 - The `Delay` field can be used to disable the 3-second delay after an outcry. This allows, for example, conversation outcries to be played consecutively.
+- The `Color` field determines the color of the text that is displayed.
