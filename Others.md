@@ -7,7 +7,7 @@ Item name can be at maximum 41 characters long.
 Spells and Weapon Spell effects given to Workers, rune army units, titans and swarms do not care about the level and instead the game adjusts the spell level according to the Worker Level. So a level 28 Worker would cause Rune Army spells to scale to lvl 12.
 
 ## Player character identifier in different tables.
-* NpcId = Avatar,
+* NpcId = Avatar (or 0),
 * FigureType = FigureAvatar,
 
 # Items and Objects
@@ -17,3 +17,24 @@ It's important that after creating your new item, to go into the editor SQL Modi
 
 ### Adding new Map Objects
 Same as the items section, it's necessary to go into SQL Modifier and sql_object.lua and add the model for the object.
+
+
+### Race Flags
+1 = Undead
+2 = Breathing
+4 = Huntable
+8 = Animal
+16 = Has Soul (Unsure on what this implies)
+32 = Attack Buildings
+64 = Bleeds
+128 = (not used)
+
+### AI Flags
+1 = Default
+2 = Idle
+4 = Stroll Along
+8 = Nomadic
+16 = Aggressive
+32 = Defensive
+64 = Script
+128 = (not used)
