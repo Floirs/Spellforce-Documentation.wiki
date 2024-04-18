@@ -20,21 +20,21 @@ Same as the items section, it's necessary to go into SQL Modifier and sql_object
 
 
 ### Race Flags
-1 = Undead
-2 = Breathing
-4 = Huntable
-8 = Animal
-16 = Has Soul (Unsure on what this implies)
-32 = Attack Buildings
-64 = Bleeds
-128 = (not used)
+- 1 = Undead
+- 2 = Breathing
+- 4 = Huntable
+- 8 = Animal
+- 16 = Has Soul (Unsure on what this implies)
+- 32 = Attack Buildings
+- 64 = Bleeds
+- 128 = (not used)
 
 ### AI Flags
-1 = Default
-2 = Idle
-4 = Stroll Along
-8 = Nomadic
-16 = Aggressive
-32 = Defensive
-64 = Script
-128 = (not used)
+- 1 = Default
+- 2 = Idle
+- 4 = Stroll Along
+- 8 = Nomadic
+- 16 = Aggressive
+- 32 = Defensive
+- 64 = Script
+- 128 = (not used)
