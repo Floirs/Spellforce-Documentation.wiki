@@ -1,10 +1,11 @@
-## Limitations
+# Limitations
 
 ### Items
 Item name can be at maximum 41 characters long.
 
 ### Rune Army
-Spells and Weapon Spell effects given to Workers, rune army units, titans and swarms do not care about the level and instead the game adjusts the spell level according to the Worker Level. So a level 28 Worker would cause Rune Army spells to scale to lvl 12.
+- Spells and Weapon Spell effects given to Workers, rune army units, titans and swarms do not care about the level and instead the game adjusts the spell level according to the Worker Level. So a level 28 Worker would cause Rune Army spells to scale to lvl 12.
+- Different Unit Cost for the Base and Upgraded version of units can behave in a weird way such as the cost not being what you expected and the UI for the upgraded unit not being correct.
 
 ## Player character identifier in different tables.
 * NpcId = Avatar (or 0),
